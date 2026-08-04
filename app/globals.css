@@ -1,8 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --surface-2: #fbfbf9;
+  --border: #e3e2db;
+  --border-strong: #cfcec4;
+  --ink: #20231f;
+  --ink-soft: #63665e;
+  --ink-faint: #9a9c92;
+  --accent: #3f5266;
+  --accent-ink: #ffffff;
+  --accent-soft: #eef1f4;
+  --minus: #a8402f;
+  --minus-bg: #f9ece9;
+  --minus-border: #e9c8bf;
+  --plus: #8a6a12;
+  --plus-bg: #f8f1e0;
+  --plus-border: #e9d9ac;
+  --zero: #5b6a5c;
+  --zero-bg: #eef2ee;
+
+  --background: var(--bg);
+  --foreground: var(--ink);
 }
 
 @theme inline {
@@ -12,15 +32,25 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-ghost {
+  @apply rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-[13.5px] font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] active:translate-y-px;
+}
+
+.btn-primary {
+  @apply rounded-lg border border-[var(--accent)] bg-[var(--accent)] px-3.5 py-1.5 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-90 active:translate-y-px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
